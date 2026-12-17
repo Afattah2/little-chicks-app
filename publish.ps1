@@ -1,6 +1,7 @@
 # Publishes a signed APK as the newest version. Reads its version from the APK itself.
 param([Parameter(Mandatory)][string]$Apk)
 $ErrorActionPreference = 'Stop'
+. E:\dev\env.ps1
 $aapt = (Get-ChildItem E:\dev\android-sdk\build-tools\*\aapt.exe | Select-Object -Last 1).FullName
 $line = & $aapt dump badging $Apk | Select-String "^package:" | Select-Object -First 1
 if ("$line" -notmatch "versionCode='(\d+)' versionName='([0-9.]+)'") { throw 'Could not read the version from the APK' }
