@@ -12,6 +12,7 @@ $work = Join-Path $env:TEMP "lc-publish-$version"; Remove-Item -Recurse -Force $
 git clone -q --depth 1 (git -C $PSScriptRoot remote get-url origin) $work
 Push-Location $work
 foreach($k in "user.name","user.email"){ git config $k (git -C $PSScriptRoot config $k) }
+git config core.autocrlf false
 git checkout -q --orphan "publish/$version"; git rm -rq --cached . ; Get-ChildItem -Force | Where-Object Name -ne '.git' | Remove-Item -Recurse -Force
 Copy-Item $PSScriptRoot\.github -Recurse .; Copy-Item $Apk little-chicks.apk
 $sha = (Get-FileHash little-chicks.apk -Algorithm SHA256).Hash.ToLower()
